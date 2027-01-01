@@ -6,7 +6,7 @@
 
 How much can people disagree about one event after seeing different information? Measure disagreement by the expected population variance of their posterior probabilities. For an odd population of at least five, we classify every prior that permits equality in Cichomski’s upper bound. An infinite sequence of isolated priors accumulates at the start of an interval. We also obtain the exact maximum near both endpoints and, for three people, at every prior.
 
-The paper and its claim register are in this revision.
+[Original paper](https://github.com/zh3nggg/odds-information/blob/33eebba353557b892ad916cd6bf94e74c0456af3/projects/information/odd.pdf) · [Claim register](https://github.com/zh3nggg/odds-information/blob/33eebba353557b892ad916cd6bf94e74c0456af3/STATUS.md) · [Research commit](https://github.com/zh3nggg/odds-information/commit/33eebba353557b892ad916cd6bf94e74c0456af3)
 
 ## Verifying a revision
 

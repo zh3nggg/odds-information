@@ -1,0 +1,278 @@
+{
+  "topics": [
+    {
+      "id": "equality",
+      "label": "Which priors permit equality?",
+      "grade": "L",
+      "note": "For n = 2m + 1 ≥ 5 put q = min(p, 1 − p). The maximum equals p(1 − p)/4 exactly at zero, at k/[n((m−1)k+1)] for integers k ≥ 1, and throughout [1/(n(m−1)), 1/2].",
+      "ref": "projects/information/odd.tex:76-94",
+      "file": "Odds.OddAdd.Compact",
+      "lean": "lean/Odds/OddAdd/Compact.lean:86-98",
+      "owner": "gpt"
+    },
+    {
+      "id": "model",
+      "label": "Information and variance",
+      "grade": "D",
+      "note": "Each person reports the conditional probability of a common event. Average the squared deviations from the group mean with denominator n, then take expectation. No independence or nesting is assumed.",
+      "ref": "projects/information/odd.tex:43-56",
+      "file": "Odds.Odd.Variance",
+      "owner": "gpt"
+    },
+    {
+      "id": "bound",
+      "label": "The polarization bound",
+      "grade": "E",
+      "note": "Cichomski’s inequality bounds the expected population variance by p(1 − p)/4. Informing exactly half the population attains it for an even population.",
+      "ref": "projects/information/odd.tex:57-68",
+      "paper": "https://arxiv.org/abs/2007.08022v1",
+      "owner": "lab"
+    },
+    {
+      "id": "question",
+      "label": "The odd-population problem",
+      "grade": "E",
+      "note": "Arieli and Babichenko ask for the maximum for odd populations. Equality in the upper bound and the exact value below the bound are different questions.",
+      "ref": "projects/information/odd.tex:62-71",
+      "paper": "https://arxiv.org/abs/2202.01846v1",
+      "owner": "lab"
+    },
+    {
+      "id": "tests",
+      "label": "Calibration by continuous tests",
+      "grade": "L",
+      "note": "A continuous-test identity on a compact panel recovers the conditional expectation condition for each report.",
+      "ref": "projects/information/odd.tex:158-172",
+      "file": "Odds.OddAdd.Tests",
+      "lean": "lean/Odds/OddAdd/Tests.lean:41-47",
+      "owner": "gpt"
+    },
+    {
+      "id": "compact",
+      "label": "A maximum exists",
+      "grade": "L",
+      "note": "A canonical compact panel represents the attainable values. The maximum exists, so excluding every equality case implies a strict inequality for the supremum.",
+      "ref": "projects/information/odd.tex:158-177",
+      "file": "Odds.OddAdd.Compact",
+      "lean": "lean/Odds/OddAdd/Compact.lean:83-84",
+      "owner": "gpt"
+    },
+    {
+      "id": "row-sums",
+      "label": "Equality and statewise sums",
+      "grade": "L",
+      "note": "The variance identity forces the average report to be half the sum of the prior and the event indicator. This fixes two row sums.",
+      "ref": "projects/information/odd.tex:178-194",
+      "file": "Odds.Odd.Variance",
+      "lean": "lean/Odds/Odd/Variance.lean:98-105",
+      "owner": "gpt"
+    },
+    {
+      "id": "lattice",
+      "label": "Arithmetic obstruction",
+      "grade": "L",
+      "note": "Below the continuous equality interval, calibration and the two statewise sums force the admissible reports below one onto a common lattice.",
+      "ref": "projects/information/odd.tex:196-235",
+      "file": "Odds.Odd.Force",
+      "lean": "lean/Odds/Odd/Force.lean:87-94",
+      "owner": "gpt"
+    },
+    {
+      "id": "necessary",
+      "label": "Only eligible priors",
+      "grade": "L",
+      "note": "The lattice obstruction forces any positive equality prior below the interval to lie in the isolated sequence.",
+      "ref": "projects/information/odd.tex:230-257",
+      "file": "Odds.Odd.Necessary",
+      "lean": "lean/Odds/Odd/Necessary.lean:101-109",
+      "owner": "gpt"
+    },
+    {
+      "id": "finite",
+      "label": "Finite witnesses",
+      "grade": "L",
+      "note": "Explicit finite rows, symmetrisation and a realisation step attain every eligible equality prior, including irrational priors in the interval.",
+      "ref": "projects/information/odd.tex:259-279",
+      "file": "Odds.Odd.Boundary",
+      "lean": "lean/Odds/Odd/Boundary.lean:43-45",
+      "extras": [
+        "Odds.Odd.Realize",
+        "Odds.Odd.Continuous",
+        "Odds.Odd.Discrete"
+      ],
+      "owner": "gpt"
+    },
+    {
+      "id": "daisy",
+      "label": "A matching lower bound",
+      "grade": "L",
+      "note": "A daisy information structure supplies the value near the endpoints. Matching it requires a bound valid for every information structure.",
+      "ref": "projects/information/odd.tex:417-449",
+      "file": "Odds.Tail.Attain",
+      "lean": "lean/Odds/Tail/Attain.lean:35-42",
+      "owner": "gpt"
+    },
+    {
+      "id": "small",
+      "label": "Maximum near the endpoints",
+      "grade": "L",
+      "note": "For n = 2m + 1 ≥ 5 and q ≤ 1/(mn), the gap from p(1 − p)/4 is exactly p(1 − p)(1 − mnq)² / [4n²(1 + mq)²].",
+      "ref": "projects/information/odd.tex:97-103",
+      "file": "Odds.Tail.Sharp",
+      "lean": "lean/Odds/Tail/Sharp.lean:39-43",
+      "owner": "gpt"
+    },
+    {
+      "id": "three",
+      "label": "Three agents at every prior",
+      "grade": "L",
+      "note": "For q ≤ 1/3 the maximum is (2q/9)(1 − (2q/(1 + q))²). For larger q it equals p(1 − p)/4.",
+      "ref": "projects/information/odd.tex:105-116",
+      "file": "Odds.OddAdd.Statements",
+      "lean": "lean/Odds/OddAdd/Statements.lean:20-23",
+      "extras": [
+        "Odds.Variance.Sharp"
+      ],
+      "owner": "gpt"
+    },
+    {
+      "id": "three-equality",
+      "label": "Equality for three",
+      "grade": "L",
+      "note": "Three reports can attain the upper bound precisely at q = 0 or q ≥ 1/3.",
+      "ref": "projects/information/odd.tex:112-116",
+      "file": "Odds.OddAdd.Statements",
+      "lean": "lean/Odds/OddAdd/Statements.lean:41-44",
+      "owner": "gpt"
+    },
+    {
+      "id": "gaps",
+      "label": "Values inside the gaps",
+      "grade": "Q",
+      "note": "What is the exact maximum between consecutive isolated priors for n ≥ 5? Strict inequality alone does not determine the size of the gap.",
+      "ref": "projects/information/odd.tex:118-120",
+      "owner": "open"
+    }
+  ],
+  "edges": [
+    [
+      "model",
+      "bound",
+      "method",
+      "Translate the earlier sum over unordered pairs into population variance.",
+      "projects/information/odd.tex:57-64"
+    ],
+    [
+      "bound",
+      "question",
+      "idea",
+      "The even case is sharp. Odd size requires a different construction.",
+      "projects/information/odd.tex:62-70"
+    ],
+    [
+      "question",
+      "equality",
+      "method",
+      "The equality classification answers when the upper bound can be met.",
+      "projects/information/odd.tex:76-94"
+    ],
+    [
+      "model",
+      "tests",
+      "proof",
+      "Realise all the reports on one canonical compact panel.",
+      "projects/information/odd.tex:158-172"
+    ],
+    [
+      "tests",
+      "compact",
+      "proof",
+      "The continuous tests are closed under weak limits.",
+      "projects/information/odd.tex:158-177"
+    ],
+    [
+      "model",
+      "row-sums",
+      "proof",
+      "Calibration gives the identity involving the event indicator and the mean.",
+      "projects/information/odd.tex:178-194"
+    ],
+    [
+      "row-sums",
+      "lattice",
+      "proof",
+      "The two totals interact with the support of calibrated reports.",
+      "projects/information/odd.tex:196-235"
+    ],
+    [
+      "lattice",
+      "necessary",
+      "proof",
+      "Quantisation leaves an integer parameter below the interval.",
+      "projects/information/odd.tex:230-257"
+    ],
+    [
+      "necessary",
+      "equality",
+      "proof",
+      "Exclude every remaining prior below the threshold.",
+      "projects/information/odd.tex:196-257"
+    ],
+    [
+      "finite",
+      "equality",
+      "proof",
+      "Finite tables attain every point of the sequence and interval.",
+      "projects/information/odd.tex:328-404"
+    ],
+    [
+      "compact",
+      "equality",
+      "proof",
+      "Use attainment to turn necessity for optimisers into a statement about the supremum.",
+      "projects/information/odd.tex:166-177"
+    ],
+    [
+      "equality",
+      "gaps",
+      "idea",
+      "An open gap between equality priors still allows several possible values.",
+      "projects/information/odd.tex:91-94"
+    ],
+    [
+      "daisy",
+      "small",
+      "proof",
+      "The matching inequality is proved separately on the event and its complement.",
+      "projects/information/odd.tex:417-449"
+    ],
+    [
+      "model",
+      "daisy",
+      "method",
+      "A finite family of reports gives a feasible lower bound.",
+      "projects/information/odd.tex:417-429"
+    ],
+    [
+      "small",
+      "gaps",
+      "idea",
+      "The endpoint formula determines the value up to the first positive equality prior.",
+      "projects/information/odd.tex:118-120"
+    ],
+    [
+      "question",
+      "three",
+      "method",
+      "The three-agent case has a full value formula.",
+      "projects/information/odd.tex:105-116"
+    ],
+    [
+      "three",
+      "three-equality",
+      "proof",
+      "Compare the two branches with the general upper bound.",
+      "projects/information/odd.tex:105-116"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ODDS",
+  "slug": "odds-information",
+  "field": "Probability and information",
+  "start": "equality",
+  "namespace": "Odds",
+  "firstFile": "Odds.OddAdd.Compact"
+}
