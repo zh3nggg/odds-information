@@ -8,7 +8,7 @@ Two people can use the same prior and report different probabilities for the sam
 
 How much can people disagree about one event after seeing different information? Measure disagreement by the expected population variance of their posterior probabilities. For an odd population of at least five, we classify every prior that permits equality in Cichomski’s upper bound. An infinite sequence of isolated priors accumulates at the start of an interval. We also obtain the exact maximum near both endpoints and, for three people, at every prior.
 
-[Project directory](projects/README.md) · [Claims and grades](STATUS.md) · [Publication record](HISTORY.md) · [Corrections](CORRECTIONS.md)
+[Results at a glance](#results-at-a-glance) · [Project directory](projects/README.md) · [Claims and grades](STATUS.md) · [Publication record](HISTORY.md) · [Corrections](CORRECTIONS.md)
 
 ## Explore the research
 
@@ -24,6 +24,18 @@ Colour indicates status. Shape identifies recorded AI assistance. Choose a topic
 | Project | Central question |
 |---|---|
 | **[Extremal posterior distributions](projects/information/guide.md)** | How much disagreement can a common prior support? |
+
+## Results at a glance
+
+Polarization is the expected population variance of posterior probabilities for a common binary event. Write p for its prior probability and q = min(p, 1 − p). Cichomski’s upper bound is p(1 − p)/4.
+
+| Topic | Result | Grade and source |
+|---|---|---|
+| Attainment | At every fixed prior, some information structure maximises polarization. | **L** · [Compactness](lean/Odds/OddAdd/Compact.lean#L83-L84) |
+| Odd populations | For n = 2m + 1 ≥ 5, equality holds precisely at q = 0, at q = k / [n((m − 1)k + 1)] for positive integers k, and for q ≥ 1 / [n(m − 1)]. | **L** · [Classification](lean/Odds/OddAdd/Compact.lean#L86-L98) |
+| Finite signals | Every equality case above can be realised on a finite probability space, including irrational priors in the interval. | **L** · [Construction](lean/Odds/Odd/Boundary.lean#L43-L45) |
+| Small priors | For n = 2m + 1 ≥ 5 and q ≤ 1/(mn), the exact shortfall from the upper bound is p(1 − p)(1 − mnq)² / [4n²(1 + mq)²]. | **L** · [Maximum](lean/Odds/Tail/Sharp.lean#L39-L43) |
+| Three agents | For q ≤ 1/3 the maximum is (2q/9)(1 − (2q/(1 + q))²). Equality in the upper bound occurs exactly when q = 0 or q ≥ 1/3. | **L** · [Maximum](lean/Odds/OddAdd/Statements.lean#L20-L23) · [Equality](lean/Odds/OddAdd/Statements.lean#L41-L44) |
 
 ## Verification
 
