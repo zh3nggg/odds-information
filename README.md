@@ -2,22 +2,49 @@
 
 **O**ptimal **D**isagreement and the **D**esign of **S**ignals
 
-[FORGE](https://github.com/zh3nggg/FORGE) · Probability and information
-
 Two people can use the same prior and report different probabilities for the same event. How far apart can the reports be, and how much information is needed to attain that separation?
 
-The reports are conditional probabilities of a single binary event under a common probability law. Optimising each marginal separately loses the requirement that every report come from that same law.
+**[Maximal polarization of odd populations](projects/information/odd.pdf)**
+
+How much can people disagree about one event after seeing different information? Measure disagreement by the expected population variance of their posterior probabilities. For an odd population of at least five, we classify every prior that permits equality in Cichomski’s upper bound. An infinite sequence of isolated priors accumulates at the start of an interval. We also obtain the exact maximum near both endpoints and, for three people, at every prior.
+
+[Project directory](projects/README.md) · [Claims and grades](STATUS.md) · [Publication record](HISTORY.md) · [Corrections](CORRECTIONS.md)
 
 ## Research projects
 
 | Project | Central question |
 |---|---|
-| [Extremal posterior distributions](projects/information/guide.md) | How much disagreement can a common prior support? |
+| **[Extremal posterior distributions](projects/information/guide.md)** | How much disagreement can a common prior support? |
 
-[Research index](STATUS.md) · [FORGE overview](https://github.com/zh3nggg/FORGE/blob/main/RESULTS.md)
+## Verification
 
-## Evidence and attribution
+The three main theorems are certified in Lean. An independent build checked all 41 component modules and the axiom lists of 246 public declarations. Each uses only propositional extensionality, classical choice and quotient soundness. A separate AI reviewer checked the paper and the scope of its statements.
 
-This directory lists questions under study. It makes no claim to a solution or priority. A result enters the public record with its precise hypotheses, a proof or a reproducible formal check, the relevant prior work and a statement of what remains open.
+| Grade | Meaning |
+|---|---|
+| **L** | A statement verified by the Lean 4 kernel with mathlib, using only the standard axioms of propositional extensionality, classical choice and quotient soundness. |
+| **P** | A complete written proof read by an AI reviewer. The full claim has no machine certificate. |
+| **C** | A written argument conditional on the inputs stated in the paper. |
 
-The programme uses AI assistance under human direction. Individual results will identify the contributions and checks that apply to them.
+## Check it yourself
+
+Install [elan](https://github.com/leanprover/elan). The manifest pins mathlib. From the repository root run
+
+```bash
+cd lean
+lake exe cache get
+lake build Odds:elabArts
+lake env lean -j2 Check.lean
+```
+
+The toolchain file pins Lean 4.37.1. The checks cover arbitrary real priors, the equality criterion, finite witnesses and exact maxima in the ranges stated. The formal feasible set uses sample spaces in Lean’s first type universe, including the canonical compact panel. The paper explains the reduction.
+
+[Statements and reproduction guide](projects/information/replay.md)
+
+## How this was made
+
+Author [zh3nggg](https://github.com/zh3nggg) directed this project. GPT (OpenAI) assisted with the mathematical work, verification and writing. A separate AI reviewer examined the arguments. There has been no external human peer review. Please report errors, overlooked references or simpler proofs in the [issue tracker](https://github.com/zh3nggg/odds-information/issues). Changes to released results are recorded in [CORRECTIONS.md](CORRECTIONS.md).
+
+## Licence
+
+Code is available under Apache-2.0. Text and figures are available under CC BY 4.0. See [LICENSE](LICENSE).

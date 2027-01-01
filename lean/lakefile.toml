@@ -1,0 +1,13 @@
+name = "Odds"
+defaultTargets = ["Odds"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Odds"
+# This library uses legacy imports of mathlib. Avoid repeating the module-system
+# advisory in every transitive build trace. Lean proof checks are unchanged.
+allowNonModules = true

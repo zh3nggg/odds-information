@@ -1,0 +1,721 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Maximal polarization of odd populations},pdfauthor={zh3nggg}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\bit}{B}
+\newcommand{\sig}{\sigma^2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\od}{O}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\Lean}[1]{\texttt{#1}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.2em}
+\title{Maximal polarization of odd populations}
+\author{zh3nggg}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n$ agents report conditional probabilities of the same event, of
+prior probability $p$. Their expected population variance is at most
+$p(1-p)/4$. For an odd population $n=2m+1\ge5$ we determine precisely
+when this bound is sharp. Writing $q=\min(p,1-p)$, the positive values
+of $q$ giving equality form an interval starting at $1/[n(m-1)]$ together
+with the isolated sequence $k/[n((m-1)k+1)]$, $k\ge1$, converging to
+its left endpoint. Every prior in this set has a finite equality model.
+The obstruction below the interval is arithmetic. Calibration and the
+two statewise sums force each report below one onto a common lattice.
+We also compute the maximum for $q\le 1/(mn)$ and, for three agents,
+at every prior. The results are certified in Lean.
+\end{abstract}
+
+\section{The question and the answers}
+
+Let $\bit$ be the indicator of an event of probability $p$.
+Write $X_i=\E[\bit\mid\F_i]$ for $n$ reports, where each $\F_i$ is
+a sub-$\sigma$-field on the same probability space. No independence
+or nesting assumptions are imposed. Define
+\[
+  M=\frac1n\sum_{i=1}^n X_i,\qquad
+  V=\frac1n\sum_{i=1}^n(X_i-M)^2,\qquad
+  \V_n(p)=\sup \E V .
+\]
+The supremum allows the probability space, event and information
+fields to vary at fixed $p$. It is a maximum, as recalled below.
+An equality construction need not fit a prescribed atomic space.
+
+An upper bound due to Cichomski \cite[Theorem 3.3]{C} reads
+\begin{equation}\label{eq:bound}
+  \V_n(p)\le \frac{p(1-p)}4.
+\end{equation}
+His objective is $\sum_{i<j}\E(X_i-X_j)^2=n^2\E V$, with a
+fixed event in his Theorem 3.3.
+An even population attains the bound by informing half the agents
+perfectly and giving no information to the rest. Cichomski asked
+whether equality holds for all population sizes. Arieli and Babichenko
+\cite[Proposition 2 and the subsequent discussion]{AB} formulated the
+problem in terms of polarization and asked for the value with an odd
+number of agents. Smolin and Yamashita \cite[Proposition 4 in v6]{SY} also
+obtain the even case in a more general setting, using the ordered sum
+of squared differences.
+
+Put $q=\min(p,1-p)$. Complementing the event replaces each report by
+$1-X_i$ and preserves $V$.
+
+\begin{theorem}\label{th:class}
+Let $n=2m+1$ with $m\ge2$ and let $0\le p\le1$. Define
+\[
+   p_k=\frac{k}{n((m-1)k+1)}\quad (k=1,2,\ldots),
+   \qquad p_\infty=\frac1{n(m-1)} .
+\]
+Then
+\begin{equation}\label{eq:class}
+  \V_n(p)=\frac{p(1-p)}4
+  \quad\Longleftrightarrow\quad
+  q\in\{0\}\cup\{p_k:k\ge1\}\cup[p_\infty,1/2].
+\end{equation}
+Whenever equality holds, some finite probability space attains it.
+\end{theorem}
+
+For example, with five agents the positive values below $1/5$ are
+$1/10,2/15,3/20,4/25,\ldots$. Strict inequality holds throughout
+every open interval between successive terms. Although the isolated
+points are rational, the finite construction on the interval allows
+arbitrary real priors.
+
+\begin{theorem}\label{th:small}
+Let $n=2m+1\ge5$. If $q\le p_1=1/(mn)$, then
+\begin{equation}\label{eq:small}
+  \V_n(p)=\frac{p(1-p)}4-
+    \frac{p(1-p)(1-mnq)^2}{4n^2(1+mq)^2}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{th:three}
+For every prior,
+\begin{equation}\label{eq:three}
+ \V_3(p)=
+ \begin{cases}
+  \displaystyle\frac{2q}{9}\left(1-\left(\frac{2q}{1+q}\right)^2\right),
+       & 0\le q\le 1/3,\\[4pt]
+  p(1-p)/4,& 1/3<q\le1/2 .
+ \end{cases}
+\end{equation}
+Thus equality in \eqref{eq:bound} holds precisely when $q=0$ or $q\ge1/3$.
+\end{theorem}
+
+For odd $n\ge5$ these results determine when the universal upper bound
+is exact and give the value up to the first positive equality point.
+They leave the numerical values on $p_k<q<p_{k+1}$ undetermined.
+
+\subsection*{Connections with two reports}
+
+The distinction between two and three reports is important for
+Theorem~\ref{th:three}. Calibration implies $\E X_i^2=\E[\bit X_i]$,
+so two reports $X,Y$ together with the truth satisfy
+\begin{equation}\label{eq:known}
+  9\E V(X,Y,\bit)=2\bigl(p(1-p)-\Cov(X,Y)\bigr).
+\end{equation}
+Kravchenko's minimum covariance formula
+\cite[Theorem 1.2, as restated in Section 3.1]{K} gives
+$-[q(1-q)/(1+q)]^2$ for $0<q<1/3$ and $-p(1-p)/8$ for $q\ge1/3$. At $q=0$ the covariance is zero.
+The value at $p=1/2$ appears already in \cite[Proposition 6]{ABST}.
+Consequently the right side of \eqref{eq:three} is known for the
+restricted problem with a perfectly informed third agent.
+This gives the unrestricted lower bound and settles the middle interval.
+The additional upper bound needed here is that arbitrary information
+for the third agent cannot improve the value near either endpoint.
+
+Two-report constructions also explain some equality cases in larger
+populations. For instance, Kravchenko's ladder criterion
+\cite[Theorem 1.1]{K} with $\alpha=1$ and $\beta=1-2r$, $r$ a
+positive integer, gives reports satisfying
+$X+Y=2p+(\bit-p)/(2r)$ when $p=j/(4r-1)\in(0,1/2]$
+with $j$ integral. Indeed the third integer condition there gives
+$1+j$, and completing the square in the objective gives
+\[
+ \E\big[(X-Y)^2+(1-2r)(X+Y-2p)^2\big]
+  =\frac{p(1-p)}{2r}
+    -2r\,\E\left(X+Y-2p-\frac{\bit-p}{2r}\right)^2 .
+\]
+Taking $r$ copies of each report and $2r-1$ copies of $\bit$
+attains \eqref{eq:bound} for $4r-1$ agents. Further pairs $(\bit,p)$
+preserve equality. A different classical construction, the
+Dubins--Pitman daisy \cite{DPa,DPb,BP}, supplies the lower bounds
+for small priors. We give direct proofs of all three theorems below.
+
+\section{Calibration, compactness and the equality condition}
+
+A joint law on $K=\{0,1\}\times[0,1]^n$ is feasible at prior $p$ if
+and only if $\E \bit=p$ and, for each $i$,
+\begin{equation}\label{eq:test}
+   \E\big[g(X_i)(X_i-\bit)\big]=0\qquad(g\in C(\R)).
+\end{equation}
+Necessity follows by conditioning. For the converse, compare the
+pushforwards under $X_i$ of the two finite measures with densities
+$X_i$ and $\bit$ relative to the joint law. By \eqref{eq:test} their
+integrals agree on bounded continuous functions. The measures therefore
+coincide. Applying this equality to Borel sets gives
+$X_i=\E[\bit\mid\sigma(X_i)]$ almost surely. In particular every
+bounded Borel test on $[0,1]$ is allowed in \eqref{eq:test}.
+
+The probability measures on the compact metric space $K$ form a weakly
+compact space. Each constraint above is closed, since each integrand is
+continuous on $K$. The feasible set is nonempty, as all agents can
+report $p$. Integrating the continuous function $V$ gives a compact set
+of possible values and hence a maximum. In particular, excluding
+equality for each feasible law proves strict inequality for the supremum
+at that fixed prior.
+
+Cichomski \cite[Section 3.3]{C} deduces \eqref{eq:bound} from
+the spherical chord identity in \cite[Theorem 2.1]{Co}. Here is
+the corresponding calculation in random variables.
+The relations $\E M=p$ and $\E X_i^2=\E[\bit X_i]$ give
+\[
+  \E V=\E[\bit M]-\E M^2
+       =\frac{p(1-p)}4-\E\left(M-\frac{p+\bit}{2}\right)^2 .
+\]
+Consequently equality holds if and only if, almost surely,
+\begin{equation}\label{eq:sum}
+  \sum_i X_i=u+\frac n2\bit,\qquad u=\frac{np}{2}.
+\end{equation}
+We will call the vector of reports in a realization a row. A row is
+true if $\bit=1$ and false if $\bit=0$.
+
+\section{An arithmetic obstruction}
+
+Throughout the proof of Theorem~\ref{th:class} we can take $p\le1/2$.
+Assume $n=2m+1\ge5$, $0<p<p_\infty$, and \eqref{eq:sum}. Then
+\begin{equation}\label{eq:delta}
+    0<u<\frac1{2(m-1)},\qquad \delta=\frac12-(m-1)u>0 .
+\end{equation}
+The parameter $\delta$ measures the least possible size of a report
+below one in a true row. Its stronger role is to force integrality.
+
+\begin{lemma}\label{lem:pass}
+Fix a coordinate and a Borel set $D\subset\R$. If its report belongs
+to $D$ almost surely on false rows, then it belongs to $D\cup\{1\}$
+almost surely on true rows. In the reverse direction the exceptional
+value is $0$.
+\end{lemma}
+\begin{proof}
+Use $g=\one_{D^c}$ in \eqref{eq:test}. In the first direction the
+false rows contribute zero, and the remaining integrand is nonpositive.
+It must vanish almost surely. In the other direction the remaining
+integrand is nonnegative, giving the second assertion.
+\end{proof}
+
+All reports in a false row are at most $u$, by \eqref{eq:sum}.
+By Lemma~\ref{lem:pass}, all reports in a true row are at most $u$
+or equal to one, up to null sets. There must be exactly $m$ ones.
+Indeed $m+1$ ones would exceed the required sum $m+1/2+u$, and
+$m-1$ or fewer would give at most
+\[
+  m-1+(m+2)u<m+1/2+u,
+\]
+because $(m+1)u<3/2$. For any one of the remaining entries $x$, let
+$y_1,\ldots,y_m$ be the other entries below one. Then
+\begin{equation}\label{eq:recur}
+  x=\delta+\sum_{j=1}^m(u-y_j).
+\end{equation}
+
+\begin{lemma}\label{lem:lattice}
+Almost surely, every report below one is a nonnegative integer
+multiple of $\delta$.
+\end{lemma}
+\begin{proof}
+For integers $a\ge0$ let
+\[
+  D_a=\{j\delta:j=0,1,2,\ldots\}\cup[a\delta,\infty).
+\]
+Each $D_a$ is Borel and closed under finite sums. We prove by induction
+that all reports below one belong to $D_a$ almost surely. For $a=0$
+this follows from nonnegativity. If it holds for $a$, then in each
+false row the difference $u-X_i$ is a sum of the other reports, hence
+lies in $D_a$. Lemma~\ref{lem:pass} with $D=u-D_a$ transfers this
+property to each true-row report below one. By \eqref{eq:recur},
+every such report belongs to $\delta+D_a\subset D_{a+1}$.
+Apply the reverse direction of the lemma with $D=D_{a+1}\cup\{1\}$.
+Since $0\in D_{a+1}$, the induction is complete. Taking $a\delta>1$
+proves the assertion.
+\end{proof}
+
+False rows have positive probability, so their sum gives
+$u=k\delta$ with an integer $k\ge1$. Solving \eqref{eq:delta}
+gives $p=p_k$. This proves necessity without any discreteness
+assumption on the original reports.
+
+\section{Finite constructions at every admissible prior}
+
+Give each row a nonnegative weight. Normalize by their total and,
+conditional on the row, shift its $n$ entries cyclically by a uniform
+random offset. Write $T(s),F(s)$ for the weighted numbers of occurrences
+of a value $s$ on true and false rows before normalization. Each
+coordinate is then calibrated if
+\begin{equation}\label{eq:odds}
+    (1-s)T(s)=s F(s).
+\end{equation}
+This includes $s=0,1$. We can verify \eqref{eq:odds} separately for
+several groups of occurrences and add the identities if the same
+value appears in different groups.
+
+Suppose the rows satisfy \eqref{eq:sum} for the desired $p$.
+The actual prior $\pi$ after normalization automatically equals $p$,
+since calibration gives $n\pi=\E\sum_i X_i=u+n\pi/2$. In addition, an
+equality model for $N$ agents extends to $N+2$ at the same prior by
+adding the reports $\bit$ and $p$. Their sum is exactly the increment
+required by \eqref{eq:sum}. We use both observations repeatedly.
+
+\subsection{The four-row construction}
+\label{sec:four}
+
+Assume $1/n\le p\le 1/2$. This construction also applies to three
+agents. Take the smallest odd
+$N=2h+1$ with $Np\ge1$. Then $3\le N\le n$ and $Np<1+2p\le2$.
+Put
+\[
+ a=Np/2,\qquad v=1/(2h),\qquad \ell=(a-1/2)/h .
+\]
+In row displays a superscript in square brackets indicates repetition.
+Use the following rows of length $N$.
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{ccl}
+ \bit &\text{reports}&\text{weight}\\ \hline
+ 0 & (a,0^{[2h]}) &(1-a)/a\\
+ 0 & (v^{[h]},\ell^{[h]},0)&(1-v)/v\\
+ 1 & (1^{[h+1]},\ell^{[h]})&\ell(1-v)/((1-\ell)v)\\
+ 1 & (1^{[h]},a,v^{[h]})&1
+\end{array}
+\]
+The false rows sum to $a$ and the true rows to $a+N/2$.
+The first and fourth rows balance $a$, the second and fourth balance
+$v$, and the second and third balance $\ell$. When $\ell=0$ the third
+row has zero weight. Adding pairs gives the required population size.
+
+\subsection{Rescaling small reports}
+
+For the remaining constructions take an odd $N=2h+1$ and put
+\[
+     U=Np/2\in(0,1/2),\qquad C=\frac1{2U},\qquad
+     g(s)=\frac{Us}{1-Us}\quad(0<s\le1).
+\]
+Each true row begins with $h$ actual ones. For its remaining $h+1$
+entries we specify numbers $s$ in $(0,1]$ representing the reports
+$Us$. Thus a displayed $1$ in a rescaled list stands for the report
+$U$. In false rows use the same scale and complete any short row
+with zeros. The required sums of the rescaled lists are
+\[
+    1+C\quad\text{on true rows},\qquad 1\quad\text{on false rows}.
+\]
+An occurrence of $s$ of true weight $A$ needs false weight $A/g(s)$.
+In particular, for $s=1/r$ with $r$ an integer between $1$ and $N$,
+we can balance it using a row with $r$ copies of $1/r$ and weight
+$A/(r g(1/r))$. We will refer to this operation as balancing a
+reciprocal.
+
+\subsection{The isolated sequence}
+
+Take $N=n$, $p=p_k$. Then $C=m-1+1/k$. For each $j=1,\ldots,k$
+use the true list
+\begin{equation}\label{eq:chain}
+   \big(1^{[m-1]},j/k,1-(j-1)/k\big)
+\end{equation}
+with weight $T_j$. Its sum is $1+C$. Start with $T_1=1$. For
+$1\le j<k$, add the false list $(j/k,1-j/k)$ with weight
+$F_j=T_j/g(j/k)$, then set $T_{j+1}=F_j g(1-j/k)$.
+This balances one entry in each of two consecutive true lists.
+All entries left to balance are ones in the rescaled notation.
+Balance these as reciprocals with $r=1$. This prescription works
+also for $k=1$ and for coinciding entries, which are counted with
+multiplicity.
+
+\subsection{The remaining interval}
+
+Suppose $p_\infty\le p<1/n$. To keep the number of entries in the
+auxiliary rows small, choose the least odd $N=2h+1\ge5$ for which
+\[
+      p\ge\frac1{N(h-1)} .
+\]
+Then $N\le n$, $h\ge3$ and $1<C\le h-1$. If $C=h-1$, a single true
+list $(1^{[h-1]},1/2,1/2)$ of weight one suffices, with all entries
+balanced as reciprocals.
+
+Otherwise write $C=a+\varepsilon$ with $a=\lfloor C\rfloor$ and
+$0\le\varepsilon<1$. Minimality of $N$ gives
+\[
+    C>\frac{(2h-1)(h-2)}{2h+1}=h-3+\frac5{2h+1}.
+\]
+Consequently $L=h-a-1$ is $1$ or $2$, with $h\ge4$ if $L=2$.
+Choose the smallest $d\in\{1/4,1/2,3/4,1\}$ strictly greater than
+$\varepsilon$, and put
+\[
+     x=1+\varepsilon-d,\qquad w=\frac{g(x)}{g(1-x)}-2.
+\]
+We have $3/4\le x<1$ and $w\ge1$ because
+$g(x)/g(1-x)\ge x/(1-x)\ge3$.
+
+Use two true lists, each beginning with $a-1$ rescaled ones.
+Their remaining entries and weights are
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{ccc}
+ &\text{remaining entries}&\text{weight}\\ \hline
+ T &(x,x,1-x,R)&1\\
+ T'&(x,1/2,1/2,R)&w
+\end{array}
+\qquad
+\begin{array}{c|cc}
+     &\multicolumn{2}{c}{R}\\
+ d & L=1 & L=2\\ \hline
+ 1/4 & (1/4)& (1/8,1/8)\\
+ 1/2 & (1/2)& (1/4,1/4)\\
+ 3/4 & * & (1/2,1/4)\\
+ 1   & (1)& (1/2,1/2)
+\end{array}
+\]
+In the ordinary entries of the table $R$ has length $L$ and sum $d$.
+Each true list thus has $h+1$ entries and sum $a+x+d=1+C$.
+Use a false list $(x,1-x)$ of weight $1/g(1-x)$. This balances
+the distinguished $2+w$ occurrences of $x$ and one of $1-x$.
+All other entries are reciprocals with denominator at most $N$.
+In particular $1/8$ requires $L=2$, whence $N\ge9$.
+
+In the starred case use $(x,x,1-x,3/4)$ for $T$ and
+$(x,1,1/2,1/4)$ for $T'$. The sums are unchanged. Keep the same
+false pair $(x,1-x)$ and add $(3/4,1/4)$ with weight $1/g(3/4)$.
+It balances the $3/4$ and a true weight $g(1/4)/g(3/4)<1\le w$
+of the $1/4$ entries. Balance the remaining reciprocals as before.
+
+Adding pairs now gives exactly $n$ agents. All weights are finite and
+nonnegative, with no rationality restriction on $p$. Together with
+the trivial constant reports at $p=0$ and complementation, this
+completes Theorem~\ref{th:class}.
+
+\section{Sharp values near the endpoints}
+
+Write $n=2m+1$ and now allow $m=1$. After complementation we need
+only treat $0<p=q\le1/(mn)$. Set
+\[
+   t=\frac{(m+1)p}{1+mp}\le\frac1{2m}.
+\]
+The case $p=0$ is immediate. The proof uses the same candidate and
+the same test function for all $m$. The three-agent case will need
+two separate estimates.
+
+\subsection{The daisy and a matching test}
+
+Inform $m$ agents perfectly. For the other $m+1$ agents use the
+Dubins--Pitman daisy \cite{DPa,DPb}, in the terminology of
+\cite[Example 2.3 and Proposition 2.4]{BP}. On the event all of
+these agents report $t$. Off the event a uniformly chosen one of them
+reports $t$ and the others report zero. Each such agent's nonzero
+report is calibrated because $(1-p)t=(m+1)p(1-t)$. Thus this
+information structure gives
+\begin{equation}\label{eq:daisy}
+ n^2\E V=2m(1-p)t^2+p\,m(m+1)(1-t)^2 .
+\end{equation}
+Substitution gives \eqref{eq:small} for $m\ge2$ and the first line
+of \eqref{eq:three} for $m=1$. The question is whether any information
+structure can do better.
+
+For a deterministic vector $x\in[0,1]^n$ put
+$S=\sum_i x_i$, $C=S^2-\sum_i x_i^2$.
+The quantity $C=\sum_{i\ne j}x_ix_j$ counts ordered pairs. Define
+\begin{equation}\label{eq:price}
+ f(x)=
+ \begin{cases}
+  2mt^2-mtx+(1-2mt)(t-x)^2,& 0\le x\le t,\\
+  mt^3/x,&t<x\le1 ,
+ \end{cases}
+\end{equation}
+and set $P(x)=xf(x)$ and $W(x)=(1-x)f(x)$.
+The use of a test function and of a reciprocal branch has a precedent
+in the two-report covariance problem \cite[Section 3.1 and Appendix G]{K}.
+Here $P$ is constant above $t$, and the polynomial below $t$ will
+let us control both states with one bounded function.
+
+Let
+\[
+     K_0=2mt^3,\qquad K_1=m(m+1)(1-3t^2+2t^3).
+\]
+We claim the pointwise upper bound, for $b=0,1$,
+\begin{equation}\label{eq:testmajor}
+  n^2 V(x)\le K_b+2\sum_i \big(mx_i-f(x_i)\big)(x_i-b).
+\end{equation}
+Its expectation is $(1-p)K_0+pK_1$ by calibration. This equals
+\eqref{eq:daisy} by the equation for $t$. Since
+$n^2 V(x)=2m\sum_i x_i^2-C$, it remains to show
+\begin{align}
+ 2\sum_i P(x_i)&\le K_0+C, \label{eq:false}\\
+ 2m S &\le K_1+C+2\sum_i W(x_i). \label{eq:true}
+\end{align}
+
+\subsection{False rows}
+
+Replace every $x_i$ by $\min(x_i,t)$. This preserves the left side
+of \eqref{eq:false} and can only decrease the right side. Use $S,C$
+for the resulting sums and let $H=\sum_i x_i(t-x_i)^2$. The
+difference between the right and left sides is
+\begin{equation}\label{eq:Fslack}
+ 2mt(S-t)^2+(1-2mt)(C-2H).
+\end{equation}
+If $S\ge t$, then $(t-x_i)^2\le t(S-x_i)$, so $2H\le2tC\le C$.
+
+Suppose $S\le t$ and $t\le1/4$. The estimate
+\[
+ (t-x_i)^2-(t-S)^2=(S-x_i)(2t-x_i-S)\le2t(S-x_i)
+\]
+gives $2H\le2S(t-S)^2+4tC$. Now $4t\le1$ and
+$(1-2mt)S\le mt$, so \eqref{eq:Fslack} is nonnegative.
+This proves \eqref{eq:false} whenever $m\ge2$.
+
+The remaining case is $m=1$, $1/4<t\le1/2$ and $S\le t$.
+Write the three reports as $x,y,z$ and put $Z=xy+yz+zx=C/2$.
+Using $SZ-9xyz=x(y-z)^2+y(z-x)^2+z(x-y)^2\ge0$, we get
+\[
+ H=S(t-S)^2+(4t-3S)Z+3xyz
+ \le S(t-S)^2+(4t-8S/3)Z .
+\]
+Half of \eqref{eq:Fslack} is therefore at least
+\[
+ [t-(1-2t)S](t-S)^2+(1-2t)(1-4t+8S/3)Z.
+\]
+The first coefficient is at least $2t^2$. For the other term use
+$1-4t\ge-2t$ and the two inequalities
+\[
+   t(2t-8S/3)\le\tfrac83(t-S)^2,\qquad 3Z\le S^2\le t^2 .
+\]
+The first has slack $\tfrac83(S-t/2)^2$. Hence
+$(2t-8S/3)Z\le\tfrac89t(t-S)^2$. The desired nonnegativity follows
+from $2t^2\ge\tfrac89(1-2t)t$.
+
+\subsection{True rows with at least five agents}
+
+Assume $m\ge2$. Call the largest $m$ reports $y_1,\ldots,y_m$,
+and the remaining $m+1$ reports $x_1,\ldots,x_{m+1}$. Write
+\[
+ A=\sum_i(1-y_i),\qquad B_0=\sum_j x_j,\qquad a=(m+1)t .
+\]
+The slack in \eqref{eq:true} expands to
+\begin{equation}\label{eq:Tslack}
+  (B_0-A-a)^2+\sum_i U(y_i)+\sum_j L(x_j),
+\end{equation}
+where
+\begin{align*}
+ U(y)&=(1-y)\big(1+y-2a+2f(y)\big),\\
+ L(x)&=2W(x)-2mt^2(1-t)+2mt(x-t)-(x-t)^2 .
+\end{align*}
+First $U(y)\ge0$. For $y\le t$ the bracket equals
+$(1-2mt)(1-2t+y+2(t-y)^2)$, and for $y>t$ its product with $y$ equals
+$(y-t)^2+(1-2mt)(y-t^2)$. Put $v=\max_j x_j$. Since $1+y_i\ge2v$
+and $f\ge0$, we also have $U(y_i)\ge2(v-a)(1-y_i)$.
+On the lower group,
+\[
+ L(x)=
+ \begin{cases}
+ (1-2mt)(1-2x)(x-t)^2,& x\le t,\\
+ (2mt-x)(x-t)^2/x,& x>t .
+ \end{cases}
+\]
+If $v\le2mt$, every term of \eqref{eq:Tslack} is nonnegative.
+
+If $v>2mt$, set $z=v-a>0$. For $x>2mt$,
+\[
+   x\big(L(x)+(x-a)^2\big)=m(m-2)t^2x+2mt^3\ge0 .
+\]
+One occurrence of $v$ contributes at least $-z^2$. Every other
+$x_j$ contributes at least $-zx_j$, since for $x_j>2mt$ we have
+$0<x_j-a\le\min(z,x_j)$. Thus the lower group contributes at least
+$-z(B_0-a)$, the upper group at least $2zA$. The resulting bound is
+\[
+  (B_0-A-a)^2+2zA-z(B_0-a)=(B_0-v-A)^2+z(B_0-v)\ge0 .
+\]
+This proves \eqref{eq:true} for $m\ge2$ and finishes
+Theorem~\ref{th:small}.
+
+\subsection{True rows with three agents}
+
+It remains to prove \eqref{eq:true} when $m=1$. Here $0<t\le1/2$.
+Put $D=3t^2-2t^3$ and write the reports as $x,y,z$. The desired
+inequality is
+\begin{equation}\label{eq:threeTrue}
+ (1-x)(1-y)(1-z)+xyz+W(x)+W(y)+W(z)\ge D .
+\end{equation}
+
+\begin{lemma}\label{lem:pair}
+For $0\le x,y\le1$,
+$\Delta(x,y)=xy+W(x)+W(y)-D\ge0$.
+\end{lemma}
+\begin{proof}
+A direct expansion of \eqref{eq:price} gives
+\[
+  W(s)=t^2(1-t)-t(s-t)+c(s)(s-t)^2,\quad
+  c(s)=\begin{cases}
+    1-t-(1-2t)s,&s\le t,\\
+    t/s,&s>t .
+  \end{cases}
+\]
+Hence $\Delta=(x-t)(y-t)+c(x)(x-t)^2+c(y)(y-t)^2$.
+For $s\le2t$ we have $c(s)\ge1/2$, using
+$1-2t+2t^2\ge1/2$ on the lower branch. Thus if $x,y\le2t$,
+then $\Delta\ge(x+y-2t)^2/2$. If both reports are at least $t$,
+the three terms of $\Delta$ are nonnegative.
+
+In the remaining case we may take $x\le t$ and $y\ge2t$. With
+$a=t-x$ and $v=y-t$, substitution gives
+\[
+  y\Delta=(t-xy)(1-y)a^2+
+       x\big[(v-t)(v-ya^2)+xv\big].
+\]
+This is nonnegative since $t\ge xy$ and $v\ge t\ge ya^2$.
+\end{proof}
+
+Order the reports so that $x\le y\le z$. If $x+y\le1$ the slack
+in \eqref{eq:threeTrue} equals
+\[
+   \Delta(x,y)+(1-z)(1-x-y)+W(z)\ge0 .
+\]
+Otherwise put $r=y+z-1>0$. If $r\ge t$, we can replace $(y,z)$ by
+$(r,1)$. Indeed $y,z\ge r$ and
+\[
+   W(r)-W(y)-W(z)=\frac{t^3(1+r)}{ryz}(1-y)(1-z)
+         \le(1-y)(1-z).
+\]
+Here $yz\ge r$ and $t^3(1+r)\le t^2\le r^2$.
+The first two terms of \eqref{eq:threeTrue} sum to
+$xr+(1-y)(1-z)$, so the left side is at least
+$xr+W(x)+W(r)\ge D$ by Lemma~\ref{lem:pair}.
+
+Finally let $r<t$ and put $u=1-x$, $v=1-y$, $w=1-z$. Then
+$u\ge v\ge w\ge0$, $u+v\le1$ and $v+w\ge1/2$. Thus
+$-w\le u-v-w\le w$. On both branches of \eqref{eq:price},
+\[
+ W(s)\ge W_0(s):=t(1-s)^2+(2t^2-t)(1-s).
+\]
+The difference is $(1-2t)(1-s)(t-s)^2$ for $s\le t$ and
+$t(1-s)(s-t)^2/s$ for $s>t$. Replacing $W$ by $W_0$ in
+\eqref{eq:threeTrue} yields slack
+\[
+ \frac{1+2t}{4}\big(u+v+w-2(1-t)\big)^2
+ +\frac{1-2t}{4}\big(4vw-(u-v-w)^2\big)\ge0 .
+\]
+This completes \eqref{eq:true} and the endpoint part of
+Theorem~\ref{th:three}. For $q\ge1/3$ take $N=3$ in
+Section~\ref{sec:four}. Finally
+\[
+ \frac{q(1-q)}4-\frac{2q}9\left(1-\left(\frac{2q}{1+q}\right)^2\right)
+ =\frac{q(1-q)(1-3q)^2}{36(1+q)^2},
+\]
+giving the claimed equality criterion.
+
+\section*{Formal verification}
+
+We use Lean 4 and mathlib's conditional expectation. The set
+\Lean{Belief.Odd.possible} quantifies over probability spaces, events
+of the given prior and sub-$\sigma$-fields indexed by $\mathrm{Fin}\,n$.
+All the results below use this same feasible set. Except for
+\Lean{Belief.Tail.maximum}, names refer to the namespace \Lean{Belief.Odd}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{}}
+Maximum exists & \Lean{compact\_possible}, \Lean{exists\_greatest}\\
+Theorem~\ref{th:class} & \Lean{supremum\_classification}, \Lean{classification}\\
+& \Lean{finite\_iff}, \Lean{strict\_supremum}\\
+Theorem~\ref{th:small} & \Lean{Belief.Tail.maximum}\\
+Theorem~\ref{th:three} & \Lean{triple\_maximum}, \Lean{triple\_classification}
+\end{tabular}
+\end{center}
+
+The formal proofs use real-valued conditional expectations throughout.
+The definition of the attainable set quantifies over sample spaces in
+Lean's first type universe, which includes the canonical compact panel.
+The bounds on arbitrary information structures also have direct
+universe-polymorphic formulations. A finite witness means a finite
+sample space, with real weights. Formal verification concerns the stated
+mathematical results. Literature comparisons and historical attribution
+are outside its scope. The companion files give replay instructions and
+the axiom checks.
+
+\section*{Use of AI}
+
+Under the direction of zh3nggg, GPT (OpenAI) developed the mathematical
+arguments, wrote the Lean code, searched the literature and drafted
+the text. Separate GPT agents reviewed derivations and checked
+the proofs. The article has not undergone human expert peer review.
+
+\begin{thebibliography}{ABST}
+\raggedright
+\bibitem[AB]{AB}
+I.~Arieli and Y.~Babichenko.
+A population's feasible posterior beliefs.
+\emph{Journal of Economic Theory} \textbf{215} (2024), 105764.
+\href{https://doi.org/10.1016/j.jet.2023.105764}{doi:10.1016/j.jet.2023.105764}.
+Proposition numbering follows \href{https://arxiv.org/abs/2202.01846v1}{arXiv:2202.01846v1}.
+
+\bibitem[ABST]{ABST}
+I.~Arieli, Y.~Babichenko, F.~Sandomirskiy and O.~Tamuz.
+Feasible joint posterior beliefs.
+\emph{Journal of Political Economy} \textbf{129} (2021), 2546--2594.
+\href{https://doi.org/10.1086/714993}{doi:10.1086/714993}.
+See \href{https://arxiv.org/abs/2002.11362v4}{arXiv:2002.11362v4}.
+
+\bibitem[BP]{BP}
+K.~Burdzy and J.~Pitman.
+Bounds on the probability of radically different opinions.
+\emph{Electronic Communications in Probability} \textbf{25} (2020), 1--12.
+\href{https://doi.org/10.1214/20-ECP296}{doi:10.1214/20-ECP296}.
+See \href{https://arxiv.org/abs/1903.07773v1}{arXiv:1903.07773v1}.
+
+\bibitem[C]{C}
+S.~Cichomski.
+Maximal spread of coherent distributions: a geometric and
+combinatorial perspective.
+Master's thesis, University of Warsaw, 2020.
+\href{https://arxiv.org/abs/2007.08022v1}{arXiv:2007.08022v1}.
+
+\bibitem[Co]{Co}
+J.~N.~Copher.
+Sums of squared distances between points on a unit $n$-sphere.
+\href{https://arxiv.org/abs/2001.02745v1}{arXiv:2001.02745v1} (2020).
+
+\bibitem[DPa]{DPa}
+L.~E.~Dubins and J.~Pitman.
+A divergent, two-parameter, bounded martingale.
+\emph{Proceedings of the American Mathematical Society}
+\textbf{78} (1980), 414--416.
+\href{https://doi.org/10.1090/S0002-9939-1980-0553386-9}{doi:10.1090/S0002-9939-1980-0553386-9}.
+
+\bibitem[DPb]{DPb}
+L.~E.~Dubins and J.~Pitman.
+A maximal inequality for skew fields.
+\emph{Zeitschrift f\"ur Wahrscheinlichkeitstheorie und verwandte Gebiete}
+\textbf{52} (1980), 219--227.
+\href{https://doi.org/10.1007/BF00538887}{doi:10.1007/BF00538887}.
+
+\bibitem[K]{K}
+E.~Kravchenko.
+Coherent distributions: Hilbert space approach and duality.
+\href{https://arxiv.org/abs/2405.04375v1}{arXiv:2405.04375v1} (2024).
+
+\bibitem[SY]{SY}
+A.~Smolin and T.~Yamashita.
+Information design in smooth games.
+\emph{Theoretical Economics} \textbf{21} (2026), 1370--1414.
+\href{https://doi.org/10.3982/TE6143}{doi:10.3982/TE6143}.
+Proposition numbering follows \href{https://arxiv.org/abs/2202.10883v6}{arXiv:2202.10883v6}.
+\end{thebibliography}
+\end{document}
